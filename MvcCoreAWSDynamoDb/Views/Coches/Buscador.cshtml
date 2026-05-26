@@ -1,0 +1,28 @@
+﻿@model List<Coche>
+
+<h1>Buscador de coches por marca</h1>
+
+<form method="post">
+    <label>Introduzca marca</label>
+    <input type="text" name="marca" class="form-control"/>
+    <button class="btn btn-info">Rastrear</button>
+</form>
+
+@if(Model != null)
+{
+    @foreach(Coche coche in Model)
+    {
+        <ul class="list-group">
+            <li class="list-group-item">@coche.IdCoche</li>
+            <li class="list-group-item">@coche.Marca</li>
+            <li class="list-group-item">@coche.Modelo</li>
+            @if(coche.Motor != null)
+            {
+                <li class="list-group-item">@coche.Motor.Tipo</li>
+                <li class="list-group-item">@coche.Motor.Caballos</li>
+                <li class="list-group-item">@coche.Motor.Potencia</li>
+            }
+            <img src="@coche.Imagen" style="width:200px; height:200px"/>
+        </ul>
+    }
+}
